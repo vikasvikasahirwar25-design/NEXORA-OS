@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101522">
+<title>NEXORA OS</title><link rel='manifest' href='./manifest.webmanifest'><script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));</script>
+<style>
+:root{--bg:#0c111b;--panel:#151d2b;--panel2:#1b2637;--text:#eef3fb;--muted:#9aa9bd;--line:#29364a;--blue:#76a9ff;--green:#6ee7b7;--gold:#f5c76b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#18243a 0,#0c111b 42%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:22px 18px 14px;position:sticky;top:0;background:#0c111beF;backdrop-filter:blur(12px);z-index:5;border-bottom:1px solid #ffffff0b}
+.brand{font-size:12px;letter-spacing:3px;color:var(--blue);font-weight:800}.headrow{display:flex;align-items:center;justify-content:space-between;margin-top:5px}.headrow h1{font-size:24px;margin:0}.date{color:var(--muted);font-size:12px}
+main{max-width:720px;margin:auto;padding:16px 16px 100px}.panel{background:linear-gradient(145deg,#192437,#131b29);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 10px 28px #0002}
+.eyebrow{font-size:11px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;font-weight:700}.hero{padding:20px;background:linear-gradient(130deg,#203958,#18243a 65%,#172034)}.hero h2{font-size:22px;margin:8px 0}.hero p{color:#c0d0e5;margin:0;line-height:1.5}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}.stat{background:#0e1725a8;border:1px solid #ffffff12;padding:12px;border-radius:13px}.stat b{font-size:21px;display:block}.stat span{font-size:11px;color:var(--muted)}
+h2,h3,p{margin-top:0}h3{font-size:16px;margin-bottom:12px}.muted{color:var(--muted)}.small{font-size:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.pill{font-size:11px;border-radius:30px;padding:5px 9px;background:#243650;color:#b9d4ff}
+input,textarea,select{width:100%;background:#0d1522;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text);font:inherit;outline:none}textarea{min-height:76px;resize:vertical}input:focus,textarea:focus{border-color:var(--blue)}
+button{border:0;border-radius:12px;padding:11px 14px;background:var(--blue);color:#091322;font-weight:750;font-size:13px;cursor:pointer}button.secondary{background:#26354a;color:var(--text)}button.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}button:active{transform:scale(.98)}
+.field{margin:10px 0}.field label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}.mission{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.mission:last-child{border:0}.mission input[type=checkbox],.habit input{width:19px;height:19px;accent-color:#6ee7b7;flex:none}.mission span{flex:1}.done{text-decoration:line-through;color:#7f91a8}
+.progress{height:8px;background:#0b1421;border-radius:20px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,#6ee7b7,#76a9ff);width:0%;transition:width .2s}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:10;display:flex;justify-content:space-around;background:#101827f2;backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+nav button{background:transparent;color:var(--muted);padding:8px 5px;min-width:55px;font-size:10px}nav button.active{color:var(--blue);background:#24344c}
+.page{display:none}.page.active{display:block}.timer{text-align:center;padding:18px 0}.clock{font-size:58px;font-weight:800;letter-spacing:2px;font-variant-numeric:tabular-nums}.timer-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.habit{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.habit:last-child{border:0}.habit span{flex:1}.area{display:grid;grid-template-columns:1fr 1fr;gap:9px}.area div{background:#0d1725;border:1px solid var(--line);border-radius:12px;padding:12px}.area b{display:block;font-size:13px}.area small{color:var(--muted);font-size:11px}
+.toast{position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:#26364d;padding:10px 15px;border-radius:20px;font-size:12px;display:none;z-index:20}
+footer{text-align:center;color:#708198;font-size:11px;padding:15px}
+@media(min-width:600px){main{padding-top:24px}.hero h2{font-size:28px}}
+</style>
+</head>
+<body>
+<header><div class="brand">NEXORA / PERSONAL OPERATING SYSTEM</div><div class="headrow"><h1 id="greeting">Good evening.</h1><div class="date" id="today"></div></div></header>
+<main>
+<section class="page active" id="home">
+ <div class="panel hero"><div class="eyebrow">Your daily command centre</div><h2>Progress is built, not wished for.</h2><p>Choose your priorities. Do the work. Review the evidence. Restart whenever needed.</p>
+ <div class="stats"><div class="stat"><b id="winsStat">0/3</b><span>Daily wins</span></div><div class="stat"><b id="habitStat">0/4</b><span>Habits today</span></div><div class="stat"><b id="focusStat">0m</b><span>Focus today</span></div></div></div>
+ <div class="panel"><div class="row"><h3>Today's progress</h3><span class="pill" id="progressLabel">0% complete</span></div><div class="progress"><i id="progressBar"></i></div><p class="small muted">Progress combines your three missions and four wellbeing habits. It is a guide, not a judgement.</p></div>
+ <div class="panel"><h3>Today's three wins</h3><div id="homeMissions"></div><button class="secondary" onclick="showPage('missions')">Edit missions</button></div>
+ <div class="panel"><h3>Six life pillars</h3><div class="area"><div><b>📚 Learning</b><small>Study and understanding</small></div><div><b>🌿 Health</b><small>Sleep, food and movement</small></div><div><b>🧠 Mind</b><small>Focus and resilience</small></div><div><b>🚀 Career</b><small>Skills and projects</small></div><div><b>🤝 People</b><small>Communication and care</small></div><div><b>🧭 Character</b><small>Values and responsibility</small></div></div></div>
+</section>
+<section class="page" id="missions">
+ <div class="panel"><div class="eyebrow">Daily execution</div><h2>Three wins</h2><p class="muted small">Keep it realistic. One important study goal, one health goal and one future-building goal.</p>
+ <div class="field"><label>WIN 1 · MOST IMPORTANT</label><input id="m0" placeholder="e.g. Physics: understand and practise 15 numericals"></div>
+ <div class="field"><label>WIN 2 · HEALTH & WELLBEING</label><input id="m1" placeholder="e.g. Take a walk and keep a steady bedtime"></div>
+ <div class="field"><label>WIN 3 · FUTURE & PERSONAL GROWTH</label><input id="m2" placeholder="e.g. Practise English speaking for 15 minutes"></div>
+ <button onclick="saveMissions()">Save today's wins</button><div id="missionChecks" style="margin-top:14px"></div></div>
+ <div class="panel"><h3>Reset rule</h3><p class="muted">If a day goes badly, do not double tomorrow's workload. Choose the next useful action and restart. A minimum day is still a valid recovery day.</p></div>
+</section>
+<section class="page" id="focus">
+ <div class="panel"><div class="eyebrow">Focused work</div><h2>Focus room</h2><p class="muted small">Put the phone on Do Not Disturb if possible. Keep only the material needed for this session open.</p>
+ <div class="timer"><div class="clock" id="clock">25:00</div><div class="muted small" id="timerStatus">Ready for a focus session</div></div>
+ <div class="row" style="justify-content:center;margin-bottom:14px"><button class="ghost" onclick="setTimer(25)">25 min</button><button class="ghost" onclick="setTimer(40)">40 min</button><button class="ghost" onclick="setTimer(50)">50 min</button></div>
+ <div class="timer-controls"><button onclick="startTimer()" id="startBtn">Start focus</button><button class="secondary" onclick="pauseTimer()">Pause</button><button class="ghost" onclick="resetTimer()">Reset</button></div>
+ <div class="field" style="margin-top:18px"><label>What are you working on?</label><input id="focusTask" placeholder="e.g. Biology — Molecular Basis of Inheritance"></div>
+ <p class="small muted">Completed focus sessions are added to today's total. Take a real break between sessions.</p></div>
+ <div class="panel"><h3>Focus principle</h3><p class="muted">One task. One session. No switching. If you get distracted, gently return to the task.</p></div>
+</section>
+<section class="page" id="growth">
+ <div class="panel"><div class="eyebrow">Daily foundations</div><h2>Wellbeing habits</h2><p class="muted small">Track supportive behaviours, not perfection.</p><div id="habits"></div></div>
+ <div class="panel"><h3>Learning & project log</h3><div class="field"><label>What useful thing did you learn or create today?</label><textarea id="learningLog" placeholder="A concept understood, a skill practised, a project step..."></textarea></div><button onclick="saveLog()">Save learning note</button><p class="small muted" id="savedLog"></p></div>
+ <div class="panel"><h3>Phone intention</h3><p class="muted small">Before opening an app, name the purpose: study, communication, creation or planned entertainment. If you cannot name the purpose, pause and choose deliberately.</p></div>
+</section>
+<section class="page" id="digital"><div class="panel"><div class="eyebrow">Android-only feature</div><h2>Digital wellbeing</h2><p class="muted small">Today's phone usage, read locally through Android Usage Access.</p><div id="usagePermission" class="small muted">Open this page in the Android app.</div><div class="row" style="margin:12px 0"><button onclick="requestUsageAccess()">Enable usage access</button><button class="secondary" onclick="refreshUsage()">Refresh</button></div><div class="stats"><div class="stat"><b id="screenTotal">—</b><span>Today's usage</span></div><div class="stat"><b id="appCount">—</b><span>Apps used</span></div><div class="stat"><b id="topApp">—</b><span>Top app</span></div></div><h3 style="margin-top:18px">Most-used apps</h3><div id="usageList" class="muted small">Usage report appears after permission is granted.</div></div><div class="panel"><h3>Privacy</h3><p class="muted small">This version reports usage only. It does not block apps, read messages, capture keystrokes or send usage data to a server.</p></div></section><section class="page" id="review">
+ <div class="panel"><div class="eyebrow">Weekly reflection</div><h2>Review & improve</h2><p class="muted small">Use this once a week. Be honest and kind; the aim is to improve the system.</p>
+ <div class="field"><label>1. What did I actually accomplish?</label><textarea id="r0"></textarea></div>
+ <div class="field"><label>2. What helped me make progress?</label><textarea id="r1"></textarea></div>
+ <div class="field"><label>3. What distracted or blocked me?</label><textarea id="r2"></textarea></div>
+ <div class="field"><label>4. Which life area needs attention next week?</label><textarea id="r3"></textarea></div>
+ <div class="field"><label>5. What is one change I will test?</label><textarea id="r4"></textarea></div>
+ <button onclick="saveReview()">Save weekly review</button><button class="secondary" onclick="exportData()" style="margin-left:6px">Export my data</button>
+ </div>
+ <div class="panel"><h3>Your data</h3><p class="muted small">Your entries are saved in this browser on this device. Export a backup regularly, especially before clearing browser data or changing phones.</p><button class="ghost" onclick="clearData()">Clear all app data</button></div>
+</section>
+<footer>NEXORA OS · Small consistent actions, reviewed honestly.</footer>
+</main>
+<nav>
+ <button class="active" data-page="home" onclick="showPage('home')">⌂<br>Home</button>
+ <button data-page="missions" onclick="showPage('missions')">✓<br>Missions</button>
+ <button data-page="focus" onclick="showPage('focus')">◷<br>Focus</button>
+ <button data-page="growth" onclick="showPage('growth')">✦<br>Growth</button>
+ <button data-page="digital" onclick="showPage(\'digital\')">◉<br>Phone</button><button data-page="review" onclick="showPage('review')">↗<br>Review</button>
+</nav><div class="toast" id="toast"></div>
+<script>
+const KEY='nexora_os_v1';
+const defaultData=()=>({date:localDate(),missions:['','',''],checks:[false,false,false],habits:[false,false,false,false],focusMinutes:0,log:'',reviews:{}});
+function localDate(){let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||defaultData()}catch(e){return defaultData()}}
+let data=load();if(data.date!==localDate()){data=defaultData();persist()}
+function persist(){localStorage.setItem(KEY,JSON.stringify(data))}
+function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',1800)}
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));window.scrollTo(0,0);if(p==='home')renderHome()}
+function renderMissions(){for(let i=0;i<3;i++)document.getElementById('m'+i).value=data.missions[i]||'';let html='';data.missions.forEach((m,i)=>{if(m)html+=`<label class="mission"><input type="checkbox" ${data.checks[i]?'checked':''} onchange="toggleMission(${i},this.checked)"><span class="${data.checks[i]?'done':''}">${esc(m)}</span></label>`});document.getElementById('missionChecks').innerHTML=html||'<p class="muted small">Save your three wins to see them here.</p>'}
+function saveMissions(){data.missions=[0,1,2].map(i=>document.getElementById('m'+i).value.trim());data.checks=data.checks.map((v,i)=>data.missions[i]?v:false);persist();renderMissions();renderHome();toast('Missions saved')}
+function toggleMission(i,v){data.checks[i]=v;persist();renderMissions();renderHome()}
+function renderHome(){let wins=data.checks.filter(Boolean).length,hab=data.habits.filter(Boolean).length,all=wins+hab,percent=Math.round(all/7*100);document.getElementById('winsStat').textContent=wins+'/3';document.getElementById('habitStat').textContent=hab+'/4';document.getElementById('focusStat').textContent=data.focusMinutes+'m';document.getElementById('progressLabel').textContent=percent+'% complete';document.getElementById('progressBar').style.width=percent+'%';document.getElementById('homeMissions').innerHTML=data.missions.map((m,i)=>m?`<div class="mission"><span class="${data.checks[i]?'done':''}">${data.checks[i]?'✓':'○'} ${esc(m)}</span></div>`:'').join('')||'<p class="muted small">Add your three wins in Missions.</p>'}
+const habitNames=['Move your body in a way that feels good','Eat regular, nourishing meals and drink water','Follow a realistic sleep routine','Take a screen-free pause or spend time with people'];
+function renderHabits(){document.getElementById('habits').innerHTML=habitNames.map((h,i)=>`<label class="habit"><input type="checkbox" ${data.habits[i]?'checked':''} onchange="toggleHabit(${i},this.checked)"><span>${h}</span></label>`).join('')}
+function toggleHabit(i,v){data.habits[i]=v;persist();renderHabits();renderHome()}
+function saveLog(){data.log=document.getElementById('learningLog').value;persist();toast('Learning note saved')}
+function saveReview(){data.reviews[localDate()]=[0,1,2,3,4].map(i=>document.getElementById('r'+i).value);persist();toast('Weekly review saved')}
+let remaining=1500,interval=null,total=1500;
+function fmt(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+function drawClock(){document.getElementById('clock').textContent=fmt(remaining)}
+function setTimer(m){pauseTimer();total=m*60;remaining=total;drawClock();document.getElementById('timerStatus').textContent=m+' minute session selected'}
+function startTimer(){if(interval)return;document.getElementById('timerStatus').textContent='Focus in progress';interval=setInterval(()=>{remaining--;drawClock();if(remaining<=0){pauseTimer();data.focusMinutes+=Math.round(total/60);persist();renderHome();document.getElementById('timerStatus').textContent='Session complete — take a break';toast('Focus session completed')}},1000)}
+function pauseTimer(){if(interval){clearInterval(interval);interval=null;document.getElementById('timerStatus').textContent='Paused'}}
+function resetTimer(){pauseTimer();remaining=total;drawClock();document.getElementById('timerStatus').textContent='Ready for a focus session'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nexora-backup-'+localDate()+'.json';a.click();URL.revokeObjectURL(a.href);toast('Backup exported')}
+function clearData(){if(confirm('Delete all NEXORA data saved in this browser? Export a backup first if you want to keep it.')){localStorage.removeItem(KEY);data=defaultData();persist();function msText(ms){let n=Math.floor(ms/60000),h=Math.floor(n/60),m=n%60;return h?`${h}h ${m}m`:`${m}m`}
+function nativeBridge(){return !!(window.NexoraAndroid&&window.NexoraAndroid.getUsageStats)}
+function requestUsageAccess(){if(nativeBridge())window.NexoraAndroid.openUsageSettings();else document.getElementById('usagePermission').textContent='Usage reports are available in the Android APK only.'}
+function refreshUsage(){let s=document.getElementById('usagePermission');if(!nativeBridge()){s.textContent='Open the Android APK to view device usage.';return}try{let d=JSON.parse(window.NexoraAndroid.getUsageStats());if(!d.permission){s.textContent='Permission missing. Tap Enable usage access, select NEXORA OS and allow access.';return}s.textContent='Permission enabled · data stays on this device.';document.getElementById('screenTotal').textContent=msText(d.totalMs);document.getElementById('appCount').textContent=d.apps.length;document.getElementById('topApp').textContent=d.apps.length?d.apps[0].label:'—';document.getElementById('usageList').innerHTML=d.apps.length?d.apps.map(a=>`<div class="mission"><span>${esc(a.label)}</span><b>${msText(a.timeMs)}</b></div>`).join(''):'No usage recorded yet.'}catch(e){s.textContent='Unable to read usage. Check Android permission.'}}\ninit();\nif(nativeBridge())setTimeout(refreshUsage,500);toast('App data cleared')}}
+function init(){document.getElementById('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});let h=new Date().getHours();document.getElementById('greeting').textContent=h<12?'Good morning.':h<17?'Good afternoon.':'Good evening.';renderMissions();renderHabits();renderHome();document.getElementById('learningLog').value=data.log||''}
+function msText(ms){let n=Math.floor(ms/60000),h=Math.floor(n/60),m=n%60;return h?`${h}h ${m}m`:`${m}m`}
+function nativeBridge(){return !!(window.NexoraAndroid&&window.NexoraAndroid.getUsageStats)}
+function requestUsageAccess(){if(nativeBridge())window.NexoraAndroid.openUsageSettings();else document.getElementById('usagePermission').textContent='Usage reports are available in the Android APK only.'}
+function refreshUsage(){let s=document.getElementById('usagePermission');if(!nativeBridge()){s.textContent='Open the Android APK to view device usage.';return}try{let d=JSON.parse(window.NexoraAndroid.getUsageStats());if(!d.permission){s.textContent='Permission missing. Tap Enable usage access, select NEXORA OS and allow access.';return}s.textContent='Permission enabled · data stays on this device.';document.getElementById('screenTotal').textContent=msText(d.totalMs);document.getElementById('appCount').textContent=d.apps.length;document.getElementById('topApp').textContent=d.apps.length?d.apps[0].label:'—';document.getElementById('usageList').innerHTML=d.apps.length?d.apps.map(a=>`<div class="mission"><span>${esc(a.label)}</span><b>${msText(a.timeMs)}</b></div>`).join(''):'No usage recorded yet.'}catch(e){s.textContent='Unable to read usage. Check Android permission.'}}\ninit();\nif(nativeBridge())setTimeout(refreshUsage,500);
+</script>
+</body></html>
